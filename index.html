@@ -99,6 +99,12 @@
   .btn{padding:11px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
   .btn.main{background:var(--coral);border-color:var(--coral);color:#fff}
   .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+  .vib-cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 14px;position:relative;z-index:1}
+  .vib-cta a{padding:10px 18px;border-radius:999px;font-weight:600;font-size:14.5px;text-decoration:none;border:2px solid var(--gold);color:var(--gold)}
+  .vib-cta a.solid{background:var(--gold);color:var(--ink)}
+  .vib-cta a:hover{background:#fff;border-color:#fff;color:var(--ink)}
+  .vib .aside{font-size:14.5px;color:#9aa3b6;margin:0}
+  .contact .vet{font-size:14.5px;color:var(--muted);margin:18px auto 0}
   footer{text-align:center;font-size:13.5px;color:var(--muted);padding:0 0 36px}
 </style>
 </head>
@@ -117,7 +123,7 @@
     <img src="headshot.jpg" alt="Patrick Charles Flynn" width="180" height="180">
     <div>
       <h1>Hi, I'm Patrick <span class="wave">👋</span></h1>
-      <p class="lede">Army medic turned sales-and-data guy, now in São Paulo running <strong>Veterans in Brazil</strong>. I like building small tools that fix annoying problems, riding fixed gear, and taking photos.</p>
+      <p class="lede">Army medic turned sales-and-data guy, now in São Paulo running <a href="https://www.veteransinbrazil.com/" target="_blank" rel="noopener"><strong>Veterans in Brazil</strong></a>. I like building small tools that fix annoying problems, riding fixed gear, and taking photos.</p>
       <div class="where"><span>📍 São Paulo, Brazil</span><span>🏠 from Newburyport, MA</span><span>🎖️ U.S. Army, 2012–2018</span></div>
     </div>
   </div>
@@ -128,7 +134,12 @@
     <div class="label">What I'm doing now</div>
     <h2>Veterans in Brazil</h2>
     <p>I'm president of a small, volunteer-run network for U.S. veterans living in Brazil or thinking about moving here. Healthcare, VA paperwork and finding your people are hard enough at home, and harder in Portuguese.</p>
-    <p>So I get on calls with veterans, organize meetups, and work with Brazilian hospitals and clinics to get them set up with the VA's Foreign Medical Program. If you're a vet here, or a provider who wants to help, write to me: <a href="mailto:patrick@veteransinbrazil.com">patrick@veteransinbrazil.com</a></p>
+    <p>So I get on calls with veterans, organize meetups, and work with Brazilian hospitals and clinics to get them set up with the VA's Foreign Medical Program. If you're a vet here, or a provider who wants to help, we'd love to hear from you.</p>
+    <div class="vib-cta">
+      <a class="solid" href="https://www.veteransinbrazil.com/contact" target="_blank" rel="noopener">Book a call</a>
+      <a href="https://www.veteransinbrazil.com/" target="_blank" rel="noopener">veteransinbrazil.com</a>
+    </div>
+    <p class="aside">Not a vet yourself? If you know one who's here or thinking about it, send them our way, or follow along on <a href="https://www.instagram.com/veteransinbrazil/" target="_blank" rel="noopener">Instagram</a>.</p>
   </div>
 </div>
 
@@ -227,6 +238,7 @@
       <a class="btn main" href="mailto:personalwebsite@patrickcharlesflynn.com">Email me</a>
       <a class="btn" href="https://www.linkedin.com/in/patrickcharlesflynn" target="_blank" rel="noopener">LinkedIn</a>
     </div>
+    <p class="vet">Veteran in Brazil? Start at <a href="https://www.veteransinbrazil.com/" target="_blank" rel="noopener">veteransinbrazil.com</a>.</p>
   </div>
 </section>
 
