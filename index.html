@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patrick Charles Flynn</title>
+<meta name="description" content="Army medic turned sales-and-data guy, living in São Paulo and running Veterans in Brazil. I build small tools, ride fixed gear and take photos.">
+<meta property="og:title" content="Patrick Charles Flynn">
+<meta property="og:description" content="Army vet in São Paulo. President of Veterans in Brazil. Builder of small, useful things.">
+<meta property="og:image" content="https://patrickcharlesflynn.com/headshot.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23e76f51'/><text x='32' y='44' font-family='Georgia,serif' font-size='32' fill='%23fff8ef' text-anchor='middle'>P</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff8ef; --ink:#1d2433; --soft:#4a5266; --muted:#7a8193; --line:#eadfce;
+    --coral:#e76f51; --teal:#2a9d8f; --gold:#e9b44c; --card:#ffffff;
+    --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:var(--teal);text-underline-offset:3px}
+  a:hover{color:var(--coral)}
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px}
+  h1,h2{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;line-height:1.1}
+  h2{font-size:30px;margin:0 0 22px}
+  h2 em{font-style:italic;font-weight:500;color:var(--coral)}
+  section{padding:56px 0;border-top:1px dashed var(--line)}
+
+  .topnav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
+  .topnav .me{font-family:var(--serif);font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+  .topnav ul{list-style:none;display:flex;gap:6px;margin:0;padding:0}
+  .topnav a.tab{display:block;padding:7px 15px;border-radius:999px;font-size:15px;font-weight:600;color:var(--soft);text-decoration:none}
+  .topnav a.tab:hover{background:#fff;color:var(--ink)}
+  .topnav a.tab[aria-current]{background:var(--ink);color:#fff}
+
+  header.wrap{padding:40px 22px 56px}
+  .hero{display:grid;grid-template-columns:180px 1fr;gap:36px;align-items:center}
+  .hero img{width:180px;height:180px;border-radius:50%;object-fit:cover;object-position:center 18%;border:6px solid #fff;box-shadow:0 0 0 2px var(--coral),0 18px 40px -20px rgba(0,0,0,.4)}
+  h1{font-size:clamp(38px,6vw,56px);margin:0 0 14px}
+  h1 .wave{display:inline-block;transform-origin:70% 70%;animation:wave 2.4s ease-in-out 1s 2}
+  @keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%,40%{transform:rotate(-8deg)}}
+  .lede{font-size:19px;color:var(--soft);margin:0}
+  .where{margin-top:16px;font-size:14.5px;color:var(--muted)}
+  .where span{margin-right:14px;white-space:nowrap}
+  @media(max-width:640px){.hero{grid-template-columns:1fr}.hero img{width:140px;height:140px}}
+
+  .vib{background:var(--ink);color:#e8ebf2;border-radius:20px;padding:34px 34px 30px;position:relative;overflow:hidden}
+  .vib::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#2a9d8f 0,#2a9d8f 38%,#e9b44c 39%,#e9b44c 52%,transparent 53%);opacity:.35}
+  .vib .label{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .vib h2{color:#fff;margin:8px 0 14px}
+  .vib p{margin:0 0 12px;color:#c8cedb;max-width:40em;position:relative;z-index:1}
+  .vib a{color:var(--gold)}
+
+  .builds{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .build{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;transition:transform .15s,box-shadow .15s}
+  .build:hover{transform:translateY(-3px);box-shadow:0 12px 28px -18px rgba(0,0,0,.35)}
+  .build h3{margin:0 0 6px;font-size:17px}
+  .build p{margin:0;color:var(--soft);font-size:15.5px}
+  .build .stack{margin-top:10px;font-size:12.5px;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace}
+  @media(max-width:640px){.builds{grid-template-columns:1fr}}
+
+  .hobbies{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .hobby{border-radius:16px;padding:18px 18px 16px;background:#fff;border:1px solid var(--line)}
+  .hobby .ico{font-size:26px;line-height:1;margin-bottom:10px}
+  .hobby h3{margin:0 0 4px;font-size:16px}
+  .hobby p{margin:0;font-size:14.5px;color:var(--soft)}
+  .hobby:nth-child(3n+1){background:#fdebe4;border-color:#f6d3c6}
+  .hobby:nth-child(3n+2){background:#e3f3f1;border-color:#c6e6e2}
+  .hobby:nth-child(3n){background:#fcf1d9;border-color:#f3dfb0}
+  @media(max-width:720px){.hobbies{grid-template-columns:1fr 1fr}}
+  @media(max-width:460px){.hobbies{grid-template-columns:1fr}}
+
+  .snaps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+  .snap{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1/1;background:#fff}
+  .snap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+  .snap:hover img{transform:scale(1.04)}
+  .snap figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+  .snap.empty{border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:13.5px;padding:14px}
+  .snap.empty span{font-size:26px;display:block;margin-bottom:6px}
+  @media(max-width:640px){.snaps{grid-template-columns:1fr 1fr}}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:14px;padding:6px 13px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+  .chip.k{border-color:var(--teal);color:var(--teal)}
+  .chip.p{border-color:var(--coral);color:var(--coral)}
+  .legend{font-size:13px;color:var(--muted);margin-top:12px}
+
+  .path{list-style:none;margin:0;padding:0}
+  .path li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+  .path li:last-child{border-bottom:0}
+  .path b{font-weight:600}
+  .path .yr{color:var(--muted);font-variant-numeric:tabular-nums}
+  .path span.d{color:var(--soft)}
+
+  .contact{text-align:center;padding:64px 0 72px}
+  .contact p{color:var(--soft);margin:0 auto 22px;max-width:30em}
+  .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .btn{padding:11px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+  .btn.main{background:var(--coral);border-color:var(--coral);color:#fff}
+  .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+  footer{text-align:center;font-size:13.5px;color:var(--muted);padding:0 0 36px}
+</style>
+</head>
+<body>
+
+<nav class="wrap topnav" aria-label="Site">
+  <a class="me" href="./">Patrick Charles Flynn</a>
+  <ul>
+    <li><a class="tab" href="./" aria-current="page">About</a></li>
+    <li><a class="tab" href="game.html">Game</a></li>
+  </ul>
+</nav>
+
+<header class="wrap">
+  <div class="hero">
+    <img src="headshot.jpg" alt="Patrick Charles Flynn" width="180" height="180">
+    <div>
+      <h1>Hi, I'm Patrick <span class="wave">👋</span></h1>
+      <p class="lede">Army medic turned sales-and-data guy, now in São Paulo running <strong>Veterans in Brazil</strong>. I like building small tools that fix annoying problems, riding fixed gear, and taking photos.</p>
+      <div class="where"><span>📍 São Paulo, Brazil</span><span>🏠 from Newburyport, MA</span><span>🎖️ U.S. Army, 2012–2018</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="vib">
+    <div class="label">What I'm doing now</div>
+    <h2>Veterans in Brazil</h2>
+    <p>I'm president of a small, volunteer-run network for U.S. veterans living in Brazil or thinking about moving here. Healthcare, VA paperwork and finding your people are hard enough at home, and harder in Portuguese.</p>
+    <p>So I get on calls with veterans, organize meetups, and work with Brazilian hospitals and clinics to get them set up with the VA's Foreign Medical Program. If you're a vet here, or a provider who wants to help, write to me: <a href="mailto:patrick@veteransinbrazil.com">patrick@veteransinbrazil.com</a></p>
+  </div>
+</div>
+
+<section style="border-top:0">
+  <div class="wrap">
+    <h2>Things I've <em>built</em></h2>
+    <div class="builds">
+      <a class="build" href="game.html" style="text-decoration:none;color:inherit">
+        <h3>🚀 Estelar, a space game that teaches Portuguese</h3>
+        <p>A retro browser shooter where you only win by understanding orders in Brazilian Portuguese. It tracks every word I miss and drills it. <span style="color:var(--teal);font-weight:600">Play it →</span></p>
+        <div class="stack">JavaScript · Canvas · Web Speech · Gamepad API</div>
+      </a>
+      <div class="build">
+        <h3>🤖 An AI co-host for my game streams</h3>
+        <p>A retro cyborg sidekick that lives in my OBS scene, lip-syncs to an AI voice, blinks when it's bored, and helps me practice Portuguese while I play.</p>
+        <div class="stack">JavaScript · OBS WebSocket · AI voice</div>
+      </div>
+      <div class="build">
+        <h3>🎮 Controller-to-laptop bridge</h3>
+        <p>Press Guide + A on an Xbox controller and my second laptop does something, like waking up the AI sidekick. Authenticated over the home network, nothing to install.</p>
+        <div class="stack">Python · sockets · Tkinter</div>
+      </div>
+      <div class="build">
+        <h3>⚡ AI lead briefings at Oracle NetSuite</h3>
+        <p>A panel inside NetSuite that reads a lead's recent activity and emails and briefs the rep before a call. I also rebuilt the team's lead-queue dashboard, cutting 13 reports down to one.</p>
+        <div class="stack">SuiteScript 2.1 · Python · OpenAI API</div>
+      </div>
+      <div class="build">
+        <h3>📊 Who's talking about kidneys?</h3>
+        <p>A social-listening dashboard at NxStage Medical that pulled nephrology Twitter, found the voices worth listening to, and fed them into marketing.</p>
+        <div class="stack">Python · NLTK · SQLite · d3.js · Tableau</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Off the <em>clock</em></h2>
+    <div class="hobbies">
+      <div class="hobby"><div class="ico">🚲</div><h3>Fixed gear</h3><p>One gear, no coasting. I made my own gear-ratio and speed chart to choose my setup.</p></div>
+      <div class="hobby"><div class="ico">📷</div><h3>Photography</h3><p>Shooting people and places, then taking the edit further in Photoshop.</p></div>
+      <div class="hobby"><div class="ico">🛠️</div><h3>Valheim server admin</h3><p>I set up and ran our own Valheim server, so my friends and I had a world that was ours to build in.</p></div>
+      <div class="hobby"><div class="ico">⛰️</div><h3>Peak bagging</h3><p>33 of New England's 67 four-thousand-footers so far. Lafayette is the highest I've done. Katahdin is still on the list.</p></div>
+      <div class="hobby"><div class="ico">🌳</div><h3>Family history</h3><p>I dug through the records and wrote an 18-page, fully cited history of my family.</p></div>
+      <div class="hobby"><div class="ico">🌎</div><h3>Being the new guy</h3><p>A year in Germany, now Brazil. I like landing somewhere new and figuring it out in someone else's language.</p></div>
+    </div>
+    <div class="snaps">
+      <figure class="snap"><img src="photo-bike.jpg" alt="Patrick on his bike with his dog in a backpack" loading="lazy"><figcaption>Out for a ride, with a passenger</figcaption></figure>
+      <figure class="snap"><img src="photo-valheim.jpg" alt="Map of Patrick's Valheim server world" loading="lazy" style="object-position:center"><figcaption>Our Valheim world</figcaption></figure>
+      <!-- PLACEHOLDER: replace with <figure class="snap"><img src="photo-summit.jpg" alt="..."><figcaption>...</figcaption></figure> -->
+      <figure class="snap empty"><div><span>⛰️</span>Summit photo coming soon</div></figure>
+      <!-- PLACEHOLDER: replace with one of your own photos -->
+      <figure class="snap empty"><div><span>📷</span>More of my photos coming soon</div></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What I'm actually <em>good at</em></h2>
+    <div class="chips">
+      <span class="chip p">Talking to strangers (cold calls, meetups)</span>
+      <span class="chip p">Teaching &amp; training people</span>
+      <span class="chip p">Staying calm when things go sideways</span>
+      <span class="chip p">Emergency medicine (Army 68W / EMT)</span>
+      <span class="chip p">Untangling bureaucracy</span>
+      <span class="chip k">Python</span><span class="chip k">JavaScript</span><span class="chip k">SQL</span>
+      <span class="chip k">OpenAI API &amp; prompting</span><span class="chip k">NetSuite / SuiteScript</span>
+      <span class="chip k">Tableau</span><span class="chip k">Automation &amp; scripting</span><span class="chip k">Photoshop</span>
+      <span class="chip">English</span><span class="chip">German (a year in Münster)</span><span class="chip">Portuguese (in progress)</span>
+    </div>
+    <p class="legend"><span style="color:var(--coral)">●</span> people skills &nbsp; <span style="color:var(--teal)">●</span> technical &nbsp; ○ languages</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The short <em>version</em></h2>
+    <ul class="path">
+      <li><span class="yr">2012–18</span><span><b>U.S. Army combat medic</b> <span class="d">· Stryker infantry battalion at JBLM, then the Mass. National Guard</span></span></li>
+      <li><span class="yr">2017–18</span><span><b>CBYX fellow in Germany</b> <span class="d">· State Department exchange in Münster</span></span></li>
+      <li><span class="yr">2022</span><span><b>B.S. Business, Northeastern</b> <span class="d">· marketing &amp; business analytics</span></span></li>
+      <li><span class="yr">2021–24</span><span><b>NxStage Medical, then Oracle NetSuite</b> <span class="d">· marketing analytics, business development</span></span></li>
+      <li><span class="yr">Now</span><span><b>Veterans in Brazil</b> <span class="d">· president</span></span></li>
+    </ul>
+    <p style="margin-top:16px;font-size:15px;color:var(--muted)">Want the full résumé? It's on <a href="https://www.linkedin.com/in/patrickcharlesflynn" target="_blank" rel="noopener">LinkedIn</a>.</p>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap">
+    <h2>Say <em>oi</em></h2>
+    <p>Veteran in Brazil, fellow tinkerer, or just want to talk bikes, cameras or hiking? Email me.</p>
+    <div class="btns">
+      <a class="btn main" href="mailto:personalwebsite@patrickcharlesflynn.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/patrickcharlesflynn" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="y">2026</span> Patrick Charles Flynn · made in São Paulo</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>

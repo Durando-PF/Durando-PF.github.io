@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estelar: a space game for learning Portuguese · Patrick Charles Flynn</title>
+<meta name="description" content="A browser space shooter I built to practise Brazilian Portuguese: shoot the right word, follow spoken orders, and let the game drill what you get wrong.">
+<meta property="og:title" content="Estelar: learn Portuguese by flying a starship">
+<meta property="og:description" content="A browser space shooter for practising Brazilian Portuguese demonstratives, prepositions and contractions.">
+<meta property="og:image" content="https://patrickcharlesflynn.com/estelar-screenshot.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23e76f51'/><text x='32' y='44' font-family='Georgia,serif' font-size='32' fill='%23fff8ef' text-anchor='middle'>P</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff8ef; --ink:#1d2433; --soft:#4a5266; --muted:#7a8193; --line:#eadfce;
+    --coral:#e76f51; --teal:#2a9d8f; --gold:#e9b44c; --card:#ffffff;
+    --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:var(--teal);text-underline-offset:3px}
+  a:hover{color:var(--coral)}
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px}
+  h1,h2{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;line-height:1.1}
+  h2{font-size:30px;margin:0 0 22px}
+  h1 em,h2 em{font-style:italic;font-weight:500;color:var(--coral)}
+  section{padding:48px 0;border-top:1px dashed var(--line)}
+
+  .topnav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
+  .topnav .me{font-family:var(--serif);font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+  .topnav ul{list-style:none;display:flex;gap:6px;margin:0;padding:0}
+  .topnav a.tab{display:block;padding:7px 15px;border-radius:999px;font-size:15px;font-weight:600;color:var(--soft);text-decoration:none}
+  .topnav a.tab:hover{background:#fff;color:var(--ink)}
+  .topnav a.tab[aria-current]{background:var(--ink);color:#fff}
+
+  header.wrap{padding:40px 22px 36px}
+  h1{font-size:clamp(36px,5.5vw,52px);margin:0 0 14px}
+  .lede{font-size:19px;color:var(--soft);margin:0 0 26px;max-width:36em}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .btn{padding:12px 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+  .btn.main{background:var(--coral);border-color:var(--coral);color:#fff;font-size:17px}
+  .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+  .note{font-size:14px;color:var(--muted)}
+
+  .shot{display:block;margin:34px 0 0;border-radius:18px;overflow:hidden;background:#05040f;box-shadow:0 22px 50px -26px rgba(0,0,0,.55);border:1px solid #2f2c78}
+  .shot img{display:block;width:100%;height:auto}
+  .caption{font-size:14px;color:var(--muted);margin:10px 2px 0}
+
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .how div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+  .how b{display:block;font-size:16px;margin-bottom:4px}
+  .how p{margin:0;font-size:15px;color:var(--soft)}
+  @media(max-width:720px){.how{grid-template-columns:1fr}}
+
+  .keys{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;font-size:15.5px}
+  .keys span{color:var(--soft)}
+  kbd{font:600 13px ui-monospace,Menlo,Consolas,monospace;background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;color:var(--ink)}
+  @media(max-width:640px){.keys{grid-template-columns:1fr}}
+  ul.plain{margin:0;padding-left:20px;color:var(--soft)}
+  ul.plain li{margin-bottom:6px}
+  footer{text-align:center;font-size:13.5px;color:var(--muted);padding:24px 0 36px}
+</style>
+</head>
+<body>
+
+<nav class="wrap topnav" aria-label="Site">
+  <a class="me" href="./">Patrick Charles Flynn</a>
+  <ul>
+    <li><a class="tab" href="./">About</a></li>
+    <li><a class="tab" href="game.html" aria-current="page">Game</a></li>
+  </ul>
+</nav>
+
+<header class="wrap">
+  <h1>Estelar: learn Portuguese by <em>flying a starship</em></h1>
+  <p class="lede">I kept mixing up <i>nessa</i>, <i>dessa</i> and <i>naquela</i>, so I built a retro space shooter that won't let me. The commander gives orders in Brazilian Portuguese, and you only win by understanding them.</p>
+  <div class="btns">
+    <a class="btn main" href="/estelar-pt/">▶ Play Estelar</a>
+    <span class="note">Free, runs in the browser. Best in Chrome or Edge on a computer.</span>
+  </div>
+  <a class="shot" href="/estelar-pt/"><img src="estelar-screenshot.jpg" width="1280" height="720" alt="Estelar gameplay: the sentence 'Não toque ___ caixa!' with the hint (em + essa), and three cargo pods labelled nesse, dessa and nessa. The player's ship waits below."></a>
+  <p class="caption">"Don't touch ___ box!" Shoot the pod with the word that fits: <b>nessa</b> (em + essa).</p>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>How it <em>works</em></h2>
+    <div class="how">
+      <div><b>🎯 Fill the gap</b><p>A sentence with a missing word appears. Shoot the pod with the right one. Hints fade as you get better.</p></div>
+      <div><b>🎧 Follow orders</b><p>"Atire naquela nave." "Pegue a energia dessa estação." Listen or read, then shoot, fly in or fly through.</p></div>
+      <div><b>🧠 It learns you</b><p>Every word is tracked on its own. The ones you miss come back in new sentences until they stick.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What you <em>practise</em></h2>
+    <ul class="plain">
+      <li>This, that and that-over-there: <i>este / esse / aquele</i>, <i>esta / essa / aquela</i>, <i>isto / isso / aquilo</i></li>
+      <li>The contractions that glue them to prepositions: <i>nessa, dessa, naquele, disso…</i></li>
+      <li>Articles and prepositions: <i>no, na, do, da, pelo, pela, por, para</i></li>
+      <li>Listening, with a Brazilian voice and adjustable speed (or a listening-only mode)</li>
+    </ul>
+    <p class="note" style="margin-top:14px">More missions are on the way: navigation, rescue and cargo runs, and past-tense battle replays.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Controls</h2>
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> or <kbd>WASD</kbd> fly</span>
+      <span>🎮 Xbox controller: stick to fly, <kbd>A</kbd> to shoot</span>
+      <span><kbd>Space</kbd> shoot · <kbd>R</kbd> hear it again</span>
+      <span><kbd>Y</kbd> hear again · <kbd>X</kbd> explain · <kbd>B</kbd> skip</span>
+      <span><kbd>E</kbd> explain in English · <kbd>Esc</kbd> pause</span>
+      <span><kbd>Start</kbd> pause</span>
+    </div>
+    <p class="note" style="margin-top:16px">Your progress is saved in your own browser, on this device only. Nothing is sent anywhere.</p>
+  </div>
+</section>
+
+<footer>© <span id="y">2026</span> Patrick Charles Flynn · <a href="./">back to About</a></footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
