@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Patrick Charles Flynn</title>
-<meta name="description" content="Army medic turned sales-and-data guy, living in São Paulo and running Veterans in Brazil. I build small tools, ride fixed gear and take photos.">
+<meta name="description" content="I notice what's broken, for me or the people around me, and I fix it. Army medic, then sales and data, now running Veterans in Brazil from São Paulo.">
 <meta property="og:title" content="Patrick Charles Flynn">
-<meta property="og:description" content="Army vet in São Paulo. President of Veterans in Brazil. Builder of small, useful things.">
+<meta property="og:description" content="I notice what's broken and I fix it. Army vet in São Paulo, president of Veterans in Brazil.">
 <meta property="og:image" content="https://patrickcharlesflynn.com/headshot.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23e76f51'/><text x='32' y='44' font-family='Georgia,serif' font-size='32' fill='%23fff8ef' text-anchor='middle'>P</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,15 +36,17 @@
   .topnav a.tab[aria-current]{background:var(--ink);color:#fff}
 
   header.wrap{padding:40px 22px 56px}
-  .hero{display:grid;grid-template-columns:180px 1fr;gap:36px;align-items:center}
-  .hero img{width:180px;height:180px;border-radius:50%;object-fit:cover;object-position:center 18%;border:6px solid #fff;box-shadow:0 0 0 2px var(--coral),0 18px 40px -20px rgba(0,0,0,.4)}
+  .hero{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center}
+  .portrait{position:relative;margin:0}
+  .portrait::before{content:"";position:absolute;inset:18px -14px -14px 18px;border-radius:22px;background:var(--coral);opacity:.9}
+  .portrait img{position:relative;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:22px;box-shadow:0 22px 44px -24px rgba(0,0,0,.45)}
   h1{font-size:clamp(38px,6vw,56px);margin:0 0 14px}
   h1 .wave{display:inline-block;transform-origin:70% 70%;animation:wave 2.4s ease-in-out 1s 2}
   @keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%,40%{transform:rotate(-8deg)}}
   .lede{font-size:19px;color:var(--soft);margin:0}
   .where{margin-top:16px;font-size:14.5px;color:var(--muted)}
   .where span{margin-right:14px;white-space:nowrap}
-  @media(max-width:640px){.hero{grid-template-columns:1fr}.hero img{width:140px;height:140px}}
+  @media(max-width:720px){.hero{grid-template-columns:1fr;gap:34px}.portrait{max-width:260px}}
 
   .vib{background:var(--ink);color:#e8ebf2;border-radius:20px;padding:34px 34px 30px;position:relative;overflow:hidden}
   .vib::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#2a9d8f 0,#2a9d8f 38%,#e9b44c 39%,#e9b44c 52%,transparent 53%);opacity:.35}
@@ -58,6 +60,12 @@
   .build:hover{transform:translateY(-3px);box-shadow:0 12px 28px -18px rgba(0,0,0,.35)}
   .build h3{margin:0 0 6px;font-size:17px}
   .build p{margin:0;color:var(--soft);font-size:15.5px}
+  .build .tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
+  .build .bug{margin:0 0 8px;padding:8px 12px;border-left:3px solid var(--coral);background:#fdf1ec;border-radius:0 8px 8px 0;font-size:15px;color:var(--ink)}
+  .build .bug b,.build .fix b{font-size:12px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:2px}
+  .build .bug b{color:var(--coral)}
+  .build .fix b{color:var(--teal)}
+  .lede .thread{display:block;margin-top:10px;font-size:17px;color:var(--muted)}
   .build .stack{margin-top:10px;font-size:12.5px;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace}
   @media(max-width:640px){.builds{grid-template-columns:1fr}}
 
@@ -72,14 +80,21 @@
   @media(max-width:720px){.hobbies{grid-template-columns:1fr 1fr}}
   @media(max-width:460px){.hobbies{grid-template-columns:1fr}}
 
-  .snaps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
-  .snap{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1/1;background:#fff}
+  .snaps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+  .snap{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#fff}
   .snap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
   .snap:hover img{transform:scale(1.04)}
   .snap figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
   .snap.empty{border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:13.5px;padding:14px}
   .snap.empty span{font-size:26px;display:block;margin-bottom:6px}
   @media(max-width:640px){.snaps{grid-template-columns:1fr 1fr}}
+  .asks{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin:0;padding:0;list-style:none}
+  .asks li{padding:14px 0 14px 16px;border-left:3px solid var(--line)}
+  .asks li:nth-child(odd){border-left-color:var(--coral)}
+  .asks li:nth-child(even){border-left-color:var(--teal)}
+  .asks b{display:block;font-size:16.5px;margin-bottom:3px}
+  .asks span{font-size:15px;color:var(--soft)}
+  @media(max-width:640px){.asks{grid-template-columns:1fr}}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip{font-size:14px;padding:6px 13px;border-radius:999px;background:#fff;border:1px solid var(--line)}
   .chip.k{border-color:var(--teal);color:var(--teal)}
@@ -120,10 +135,10 @@
 
 <header class="wrap">
   <div class="hero">
-    <img src="headshot.jpg" alt="Patrick Charles Flynn" width="180" height="180">
+    <figure class="portrait"><img src="headshot.jpg" alt="Patrick Charles Flynn, smiling, in a suit at an outdoor event" width="720" height="900"></figure>
     <div>
       <h1>Hi, I'm Patrick <span class="wave">👋</span></h1>
-      <p class="lede">Army medic turned sales-and-data guy, now in São Paulo running <a href="https://www.veteransinbrazil.com/" target="_blank" rel="noopener"><strong>Veterans in Brazil</strong></a>. I like building small tools that fix annoying problems, riding fixed gear, and taking photos.</p>
+      <p class="lede">I notice what's annoying or broken, for me or for the people around me, and I fix it.<span class="thread">In the Army it was patients. At work it was reports. Now it's veterans in Brazil, through <a href="https://www.veteransinbrazil.com/" target="_blank" rel="noopener"><strong>Veterans in Brazil</strong></a>, and my own Portuguese.</span></p>
       <div class="where"><span>📍 São Paulo, Brazil</span><span>🏠 from Newburyport, MA</span><span>🎖️ U.S. Army, 2012–2018</span></div>
     </div>
   </div>
@@ -131,7 +146,7 @@
 
 <div class="wrap">
   <div class="vib">
-    <div class="label">What I'm doing now</div>
+    <div class="label">What I'm fixing now</div>
     <h2>Veterans in Brazil</h2>
     <p>I'm president of a small, volunteer-run network for U.S. veterans living in Brazil or thinking about moving here. Healthcare, VA paperwork and finding your people are hard enough at home, and harder in Portuguese.</p>
     <p>So I get on calls with veterans, organize meetups, and work with Brazilian hospitals and clinics to get them set up with the VA's Foreign Medical Program. If you're a vet here, or a provider who wants to help, we'd love to hear from you.</p>
@@ -145,32 +160,48 @@
 
 <section style="border-top:0">
   <div class="wrap">
-    <h2>Things I've <em>built</em></h2>
+    <h2>Things I've <em>fixed</em></h2>
     <div class="builds">
+      <div class="build">
+        <div class="tag">U.S. Army · 2013–16</div>
+        <h3>🚑 A faster aid station</h3>
+        <p class="bug"><b>What bugged me</b>Gear we'd need in a hurry was buried in our medical vehicle.</p>
+        <p class="fix"><b>What I did</b>Repacked it so the things we'd need first were the things we could reach first, then taught the other platoons to pack theirs the same way.</p>
+      </div>
+      <div class="build">
+        <div class="tag">Oracle NetSuite · 2024</div>
+        <h3>⚡ One dashboard instead of 13 reports</h3>
+        <p class="bug"><b>What bugged me</b>Reps were juggling 13 separate reports just to know who to call next.</p>
+        <p class="fix"><b>What I did</b>Pulled it all into one queue, so a rep could open it and just start calling, and taught the other teams to use it. Then I added an AI panel that briefs the rep on a lead before the call.</p>
+        <div class="stack">NetSuite saved searches · SuiteScript 2.1 · OpenAI API</div>
+      </div>
+      <div class="build">
+        <div class="tag">NxStage Medical · 2021</div>
+        <h3>📊 Who's talking about kidneys?</h3>
+        <p class="bug"><b>What bugged me</b>Marketing had no good way to tell which nephrology voices online were worth listening to.</p>
+        <p class="fix"><b>What I did</b>Built a tool that read the conversation, found the doctors and nurses people actually listened to, and handed that list to marketing.</p>
+        <div class="stack">Python · NLTK · SQLite · d3.js · Tableau</div>
+      </div>
       <a class="build" href="game.html" style="text-decoration:none;color:inherit">
-        <h3>🚀 Estelar, a space game that teaches Portuguese</h3>
-        <p>A retro browser shooter where you only win by understanding orders in Brazilian Portuguese. It tracks every word I miss and drills it. <span style="color:var(--teal);font-weight:600">Play it →</span></p>
+        <div class="tag">For me · São Paulo</div>
+        <h3>🚀 Estelar, a space game for Portuguese</h3>
+        <p class="bug"><b>What bugged me</b>I kept forgetting the same Portuguese words.</p>
+        <p class="fix"><b>What I did</b>Made a retro space shooter you only win by understanding orders in Portuguese. It tracks every word I miss and drills it. <span style="color:var(--teal);font-weight:600">Play it →</span></p>
         <div class="stack">JavaScript · Canvas · Web Speech · Gamepad API</div>
       </a>
       <div class="build">
+        <div class="tag">For me · streaming</div>
         <h3>🤖 An AI co-host for my game streams</h3>
-        <p>A retro cyborg sidekick that lives in my OBS scene, lip-syncs to an AI voice, blinks when it's bored, and helps me practice Portuguese while I play.</p>
+        <p class="bug"><b>What bugged me</b>Practicing Portuguese alone while gaming got quiet fast.</p>
+        <p class="fix"><b>What I did</b>Gave my OBS scene a retro cyborg sidekick that lip-syncs to an AI voice, blinks when it's bored, and talks Portuguese with me while I play.</p>
         <div class="stack">JavaScript · OBS WebSocket · AI voice</div>
       </div>
       <div class="build">
+        <div class="tag">For me · the couch</div>
         <h3>🎮 Controller-to-laptop bridge</h3>
-        <p>Press Guide + A on an Xbox controller and my second laptop does something, like waking up the AI sidekick. Authenticated over the home network, nothing to install.</p>
+        <p class="bug"><b>What bugged me</b>Getting up mid-game to poke my second laptop.</p>
+        <p class="fix"><b>What I did</b>Now Guide + A on an Xbox controller does it, like waking up the AI sidekick. Authenticated over the home network, nothing to install.</p>
         <div class="stack">Python · sockets · Tkinter</div>
-      </div>
-      <div class="build">
-        <h3>⚡ AI lead briefings at Oracle NetSuite</h3>
-        <p>A panel inside NetSuite that reads a lead's recent activity and emails and briefs the rep before a call. I also rebuilt the team's lead-queue dashboard, cutting 13 reports down to one.</p>
-        <div class="stack">SuiteScript 2.1 · Python · OpenAI API</div>
-      </div>
-      <div class="build">
-        <h3>📊 Who's talking about kidneys?</h3>
-        <p>A social-listening dashboard at NxStage Medical that pulled nephrology Twitter, found the voices worth listening to, and fed them into marketing.</p>
-        <div class="stack">Python · NLTK · SQLite · d3.js · Tableau</div>
       </div>
     </div>
   </div>
@@ -181,38 +212,30 @@
     <h2>Off the <em>clock</em></h2>
     <div class="hobbies">
       <div class="hobby"><div class="ico">🚲</div><h3>Fixed gear</h3><p>One gear, no coasting. I made my own gear-ratio and speed chart to choose my setup.</p></div>
-      <div class="hobby"><div class="ico">📷</div><h3>Photography</h3><p>Shooting people and places, then taking the edit further in Photoshop.</p></div>
-      <div class="hobby"><div class="ico">🛠️</div><h3>Valheim server admin</h3><p>I set up and ran our own Valheim server, so my friends and I had a world that was ours to build in.</p></div>
+      <div class="hobby"><div class="ico">📷</div><h3>Street photography</h3><p>Cities and the people in them, mostly caught as they are, sometimes taken further in Photoshop.</p></div>
+      <div class="hobby"><div class="ico">🛠️</div><h3>Our Valheim world</h3><p>I set up the server so my friends and I had a place that was ours to build in.</p></div>
       <div class="hobby"><div class="ico">⛰️</div><h3>Peak bagging</h3><p>33 of New England's 67 four-thousand-footers so far. Lafayette is the highest I've done. Katahdin is still on the list.</p></div>
-      <div class="hobby"><div class="ico">🌳</div><h3>Family history</h3><p>I dug through the records and wrote an 18-page, fully cited history of my family.</p></div>
-      <div class="hobby"><div class="ico">🌎</div><h3>Being the new guy</h3><p>A year in Germany, now Brazil. I like landing somewhere new and figuring it out in someone else's language.</p></div>
+      <div class="hobby"><div class="ico">🌳</div><h3>Family history</h3><p>I traced my family back through 1700s Pennsylvania wills, court records and ship lists, then wrote it up, fully cited. There's a kids' version too.</p></div>
+      <div class="hobby"><div class="ico">🎲</div><h3>Zombicide house rules</h3><p>I wrote my own rules for the board game, and yes, I built spreadsheets of the weapon odds.</p></div>
     </div>
     <div class="snaps">
       <figure class="snap"><img src="photo-bike.jpg" alt="Patrick on his bike with his dog in a backpack" loading="lazy"><figcaption>Out for a ride, with a passenger</figcaption></figure>
       <figure class="snap"><img src="photo-valheim.jpg" alt="Map of Patrick's Valheim server world" loading="lazy" style="object-position:center"><figcaption>Our Valheim world</figcaption></figure>
-      <!-- PLACEHOLDER: replace with <figure class="snap"><img src="photo-summit.jpg" alt="..."><figcaption>...</figcaption></figure> -->
-      <figure class="snap empty"><div><span>⛰️</span>Summit photo coming soon</div></figure>
-      <!-- PLACEHOLDER: replace with one of your own photos -->
-      <figure class="snap empty"><div><span>📷</span>More of my photos coming soon</div></figure>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>What I'm actually <em>good at</em></h2>
-    <div class="chips">
-      <span class="chip p">Talking to strangers (cold calls, meetups)</span>
-      <span class="chip p">Teaching &amp; training people</span>
-      <span class="chip p">Staying calm when things go sideways</span>
-      <span class="chip p">Emergency medicine (Army 68W / EMT)</span>
-      <span class="chip p">Untangling bureaucracy</span>
-      <span class="chip k">Python</span><span class="chip k">JavaScript</span><span class="chip k">SQL</span>
-      <span class="chip k">OpenAI API &amp; prompting</span><span class="chip k">NetSuite / SuiteScript</span>
-      <span class="chip k">Tableau</span><span class="chip k">Automation &amp; scripting</span><span class="chip k">Photoshop</span>
-      <span class="chip">English</span><span class="chip">German (a year in Münster)</span><span class="chip">Portuguese (in progress)</span>
-    </div>
-    <p class="legend"><span style="color:var(--coral)">●</span> people skills &nbsp; <span style="color:var(--teal)">●</span> technical &nbsp; ○ languages</p>
+    <h2>What people come to me <em>for</em></h2>
+    <ul class="asks">
+      <li><b>Staying calm when something goes wrong</b><span>Medic training sticks. When things go sideways, I slow down.</span></li>
+      <li><b>Making a group out of strangers</b><span>Bike events, a dorm full of first-years, a Valheim server, veteran meetups in São Paulo.</span></li>
+      <li><b>Getting through red tape</b><span>VA paperwork, the Foreign Medical Program, handwritten court records from the 1700s. Confusing doesn't scare me off.</span></li>
+      <li><b>Learning a language by living in it</b><span>German in Münster, Portuguese in Brazil. Mistakes included.</span></li>
+      <li><b>Teaching what I just figured out</b><span>English classes here, sales teams before that, and a game that drills my own mistakes.</span></li>
+      <li><b>Turning a hobby into a spreadsheet</b><span>Gear ratios, hiking logs, board game odds. I can't help it.</span></li>
+    </ul>
   </div>
 </section>
 
