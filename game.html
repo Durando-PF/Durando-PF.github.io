@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estelar: a space game for learning Portuguese · Patrick Charles Flynn</title>
-<meta name="description" content="A browser space shooter I built to practise Brazilian Portuguese: shoot the right word, follow spoken orders, and let the game drill what you get wrong.">
+<meta name="description" content="A browser space game I built to practise Brazilian Portuguese: shoot the word that fits, grab or blast the cargo you are ordered to, and let the game bring back what you get wrong.">
 <meta property="og:title" content="Estelar: learn Portuguese by flying a starship">
-<meta property="og:description" content="A browser space shooter for practising Brazilian Portuguese demonstratives, prepositions and contractions.">
+<meta property="og:description" content="A free browser and phone game for practising Brazilian Portuguese: little words, everyday vocabulary and listening, in short missions.">
 <meta property="og:image" content="https://patrickcharlesflynn.com/estelar-screenshot.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23e76f51'/><text x='32' y='44' font-family='Georgia,serif' font-size='32' fill='%23fff8ef' text-anchor='middle'>P</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,6 +58,9 @@
   .keys span{color:var(--soft)}
   kbd{font:600 13px ui-monospace,Menlo,Consolas,monospace;background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;color:var(--ink)}
   @media(max-width:640px){.keys{grid-template-columns:1fr}}
+  .steps{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+  .steps li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14.5px;color:var(--soft)}
+  .steps b{color:var(--ink)}
   ul.plain{margin:0;padding-left:20px;color:var(--soft)}
   ul.plain li{margin-bottom:6px}
   footer{text-align:center;font-size:13.5px;color:var(--muted);padding:24px 0 36px}
@@ -78,20 +81,31 @@
   <p class="lede">I kept mixing up <i>nessa</i>, <i>dessa</i> and <i>naquela</i>, so I built a retro space shooter that won't let me. The commander gives orders in Brazilian Portuguese, and you only win by understanding them.</p>
   <div class="btns">
     <a class="btn main" href="/estelar-pt/">▶ Play Estelar</a>
-    <span class="note">Free, runs in the browser. Computer or phone (hold it sideways).</span>
+    <span class="note">Free, runs in the browser. Computer, controller or phone (upright or sideways).</span>
   </div>
-  <a class="shot" href="/estelar-pt/"><img src="estelar-screenshot.jpg" width="1280" height="720" alt="Estelar gameplay: the sentence 'Não toque ___ caixa!' with the hint (em + essa), and three cargo pods labelled nesse, dessa and nessa. The player's ship waits below."></a>
-  <p class="caption">"Don't touch ___ box!" Shoot the pod with the word that fits: <b>nessa</b> (em + essa).</p>
+  <a class="shot" href="/estelar-pt/"><img src="estelar-screenshot.jpg" width="1280" height="720" alt="Estelar gameplay: the sentence 'Eu me lembro ___ estação.' with the hint (de + essa), and three word tiles: essa, nessa and dessa. The player's ship waits below, beside a ringed planet."></a>
+  <p class="caption">"I remember ___ station." Shoot the word that fits: <b>dessa</b> (de + essa).</p>
 </header>
 
 <section>
   <div class="wrap">
     <h2>How it <em>works</em></h2>
     <div class="how">
-      <div><b>🎯 Fill the gap</b><p>A sentence with a missing word appears. Shoot the pod with the right one. Hints fade as you get better.</p></div>
-      <div><b>🎧 Follow orders</b><p>"Atire naquela nave." "Pegue a energia dessa estação." Listen or read, then shoot, fly in or fly through.</p></div>
-      <div><b>🧠 It learns you</b><p>Every word is tracked on its own. The ones you miss come back in new sentences until they stick.</p></div>
+      <div><b>🎯 Atirador</b><p>The main game. A sentence with a gap appears; shoot the word that fits. Hints fade as you get better, and a wrong answer gets a one-line "why".</p></div>
+      <div><b>📦 Carga</b><p>Lost cargo floats past. "Pegue a chave!" means fly into it; "Destrua a cadeira vermelha!" means blast it. The verb and the colour matter as much as the noun.</p></div>
+      <div><b>🧠 It learns you</b><p>Every word is tracked on its own with spaced review. The ones you miss come back in new sentences, and Revisão de hoje gathers what's due.</p></div>
     </div>
+    <p style="margin:26px 0 0;color:var(--soft)">Open it and press <b>▶ Jogar</b>: it picks the right thing to play next. Or choose a unit yourself. Every unit is open from the start, and each one is a few short missions of 2 to 4 minutes:</p>
+    <figure class="shot" style="margin:22px 0 0"><img src="estelar-hub.jpg" width="1280" height="720" loading="lazy" alt="Estelar's home screen: a hangar with the Atirador game on a launch pad, Estação marked Em breve, and a big JOGAR button that starts Atirador, Unidade 1, Aprender."></figure>
+    <p class="caption">The hangar. One tap on <b>Jogar</b> and you're flying.</p>
+    <ul class="steps">
+      <li><b>Aprender</b> with hints</li>
+      <li><b>Praticar</b></li>
+      <li><b>Ouvir</b> listening only</li>
+      <li><b>Revisar</b> your weakest words</li>
+      <li><b>Chefe</b> no hints</li>
+    </ul>
+    <p class="note" style="margin-top:14px">Earn up to three stars per mission and climb the ranks from Cadete to Comandante.</p>
   </div>
 </section>
 
@@ -102,9 +116,12 @@
       <li>This, that and that-over-there: <i>este / esse / aquele</i>, <i>esta / essa / aquela</i>, <i>isto / isso / aquilo</i></li>
       <li>The contractions that glue them to prepositions: <i>nessa, dessa, naquele, disso…</i></li>
       <li>Articles and prepositions: <i>no, na, do, da, pelo, pela, por, para</i></li>
-      <li>Listening, with a Brazilian voice and adjustable speed (or a listening-only mode)</li>
+      <li>About 130 everyday words with their gender (<i>o carro, a chave</i>): around the house, the body, animals, people and jobs, plus colours that agree (<i>vermelho / vermelha</i>)</li>
+      <li>Action verbs in orders: <i>pegue, busque, destrua, atire…</i></li>
+      <li>Listening, with a recorded Brazilian voice, a 🐢 slow replay and a listening-only mode</li>
     </ul>
-    <p class="note" style="margin-top:14px">More missions are on the way: navigation, rescue and cargo runs, and past-tense battle replays.</p>
+    <p class="note" style="margin-top:14px">Coming next: a Verbos world (present tense, then ser and estar), possessives (<i>meu, seu, dele, dela</i>), many more nouns, and Estação, a second game where a crewmate shouts orders around a space station.</p>
+    <p class="note">Learning English instead? Estelar also has a course for Portuguese speakers: pick <b>English</b> when you first open it, or switch in Configurações → Curso.</p>
   </div>
 </section>
 
@@ -113,15 +130,17 @@
     <h2>Controls</h2>
     <div class="keys">
       <span><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> or <kbd>WASD</kbd> fly</span>
-      <span>🎮 Xbox controller: stick to fly, <kbd>A</kbd> to shoot</span>
+      <span>🎮 Xbox controller: stick or D-pad to fly, <kbd>A</kbd> to shoot</span>
       <span><kbd>Space</kbd> shoot · <kbd>R</kbd> hear it again</span>
       <span><kbd>Y</kbd> hear again · <kbd>X</kbd> explain · <kbd>B</kbd> skip</span>
-      <span><kbd>E</kbd> explain in English · <kbd>Esc</kbd> pause</span>
-      <span><kbd>Start</kbd> pause</span>
-      <span>📱 Phone: drag to fly, hold <b>ATIRAR</b> to shoot</span>
-      <span>📱 Add it to your Home Screen to play full screen</span>
+      <span><kbd>E</kbd> explain · <kbd>Enter</kbd> skip</span>
+      <span><kbd>Start</kbd> pause · menus work with D-pad, <kbd>A</kbd> and <kbd>B</kbd></span>
+      <span><kbd>Esc</kbd> pause · <kbd>F</kbd> full screen</span>
+      <span>📱 Upright: tap a word to shoot it</span>
+      <span>📱 Sideways: drag to fly, hold <b>ATIRAR</b> to shoot (Carga plays sideways)</span>
+      <span>📱 Add it to your Home Screen to play full screen and keep your progress safe</span>
     </div>
-    <p class="note" style="margin-top:16px">Your progress is saved in your own browser, on this device only. Nothing is sent anywhere.</p>
+    <p class="note" style="margin-top:16px">Your progress is saved in your own browser, on this device only. Nothing is sent anywhere. To move it to another device, export a backup file from the Painel and import it there.</p>
   </div>
 </section>
 
